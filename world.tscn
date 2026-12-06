@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bdxdgs31vjf3"]
+
+[ext_resource type="PackedScene" uid="uid://dahjo1vp1o326" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://cmmt2e3swy3so" path="res://world.gd" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://jecy4babek8r" path="res://addons/prototype_materials/textures/dark/dark_texture_3.png" id="2_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://bu1uohgw62src" path="res://addons/prototype_materials/textures/light/light_texture_2.png" id="4_036b0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2y2t"]
+albedo_texture = ExtResource("2_aqk2v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_texture = ExtResource("4_036b0")
+
+[node name="World" type="Node3D" unique_id=1745419364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0051932335, 0)
+script = ExtResource("1_fj7yv")
+
+[node name="Cube" type="CSGBox3D" parent="." unique_id=28801839]
+transform = Transform3D(2.0706239, 0, 0, 0, 0.9982314, 0, 0, 0, 2.3384683, -0.30742788, -0.48495138, 0.17473316)
+use_collision = true
+size = Vector3(16.342712, 1, 13.989807)
+material = SubResource("StandardMaterial3D_m2y2t")
+
+[node name="Player" parent="." unique_id=1452965897 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.508362, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1374929077]
+transform = Transform3D(1.0068461, 0, 0, 0, 0.6448761, 0, 0, 0, 1.1974834, -3.9719112, 0.2973491, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=322115630]
+transform = Transform3D(3.5827708, 0, 0, 0, 2.8727367, 0, 0, 0, 1.1974834, -2.1780884, 1.1892704, 3.7060273)
+use_collision = true
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1711114434]
+transform = Transform3D(-0.67846775, 0, 0.7346302, 0, 1, 0, -0.7346302, 0, -0.67846775, -0.073066235, -9.536743e-07, 1.1197815)
+light_energy = 5.498
+light_size = 1.0
