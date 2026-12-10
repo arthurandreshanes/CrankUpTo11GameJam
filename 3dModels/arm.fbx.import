@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0cvcgd02r2hh"
-path="res://.godot/imported/arm.fbx-ed483fe8a7e2435fcf5cd939299fbb43.scn"
+path="res://.godot/imported/arm.fbx-7c8a9466a9cdd88729f85f762858b212.scn"
 
 [deps]
 
-source_file="res://arm.fbx"
-dest_files=["res://.godot/imported/arm.fbx-ed483fe8a7e2435fcf5cd939299fbb43.scn"]
+source_file="res://3dModels/arm.fbx"
+dest_files=["res://.godot/imported/arm.fbx-7c8a9466a9cdd88729f85f762858b212.scn"]
 
 [params]
 

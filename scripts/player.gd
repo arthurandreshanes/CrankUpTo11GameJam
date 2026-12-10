@@ -1,10 +1,15 @@
 extends CharacterBody3D
 
 @export var mouse_sensitivity: float = 0.001 
+
 @onready var head: Node3D = $head
 @onready var eye_camera: Camera3D = $head/EyeCamera
-@onready var camera_start_position = eye_camera.position
+@onready var ray_cast_3d: RayCast3D = %RayCast3D
+@onready var raycast_end: Node3D = %rayCastEnd
+@onready var left_bullet_start_marker: Marker3D = %leftBulletStartMarker
+@onready var right_bullet_start_marker: Marker3D = %rightBulletStartMarker
 
+const BULLET = preload("res://bullet.tscn")
 const SPEED = 5
 const JUMP_VELOCITY = 5
 
@@ -12,6 +17,47 @@ var max_speed = 10
 
 var tilt_angle = float(0.05)
 var tilt_speed = float(3.0)
+
+var ignore_mouse_motion = false
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("left_mouse_click"):
+		_shootLeft()
+	if Input.is_action_just_pressed("right_mouse_click"):
+		_shootRight()
+
+		
+func _shootLeft():
+	var bulletNode = BULLET.instantiate()
+	get_tree().current_scene.add_child(bulletNode)
+	bulletNode.global_position = left_bullet_start_marker.global_position
+	bulletNode.direction = _get_shoot_direction_left()
+	bulletNode.look_at(raycast_end.global_position)
+	
+func _shootRight():
+	var bulletNode = BULLET.instantiate()
+	get_tree().current_scene.add_child(bulletNode)
+	bulletNode.global_position = right_bullet_start_marker.global_position
+	bulletNode.direction = _get_shoot_direction_right()
+	bulletNode.look_at(raycast_end.global_position)
+	
+func _get_shoot_direction_left():
+	var targetPoint: Vector3
+	if ray_cast_3d.is_colliding():
+		targetPoint = ray_cast_3d.get_collision_point()
+	else:
+		targetPoint = raycast_end.global_position
+		
+	return left_bullet_start_marker.global_position.direction_to(targetPoint)
+	
+func _get_shoot_direction_right():
+	var targetPoint: Vector3
+	if ray_cast_3d.is_colliding():
+		targetPoint = ray_cast_3d.get_collision_point()
+	else:
+		targetPoint = raycast_end.global_position
+		
+	return right_bullet_start_marker.global_position.direction_to(targetPoint)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -47,9 +93,13 @@ func _process(delta: float) -> void:
 	else:
 		eye_camera.rotation.z = lerp(eye_camera.rotation.z, 0.0, weight)
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+
+		if ignore_mouse_motion:
+			ignore_mouse_motion = false
+			return
+
 		var relative = event.relative * mouse_sensitivity
 		head.rotate_y(-relative.x)
 		eye_camera.rotate_x(-relative.y)
