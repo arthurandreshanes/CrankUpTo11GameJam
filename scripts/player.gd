@@ -9,6 +9,7 @@ extends CharacterBody3D
 @onready var left_bullet_start_marker: Marker3D = %leftBulletStartMarker
 @onready var right_bullet_start_marker: Marker3D = %rightBulletStartMarker
 
+
 const BULLET = preload("res://bullet.tscn")
 const SPEED = 5
 const JUMP_VELOCITY = 5
@@ -20,13 +21,13 @@ var tilt_speed = float(3.0)
 
 var ignore_mouse_motion = false
 
-func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("left_mouse_click"):
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("left_mouse_click") and not Input.is_action_pressed("Q"):
 		_shootLeft()
-	if Input.is_action_just_pressed("right_mouse_click"):
+	if Input.is_action_just_pressed("right_mouse_click") and not Input.is_action_pressed("E"):
 		_shootRight()
 
-		
+# God this is such a mess
 func _shootLeft():
 	var bulletNode = BULLET.instantiate()
 	get_tree().current_scene.add_child(bulletNode)
