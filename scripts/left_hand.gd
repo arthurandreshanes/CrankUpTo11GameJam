@@ -6,6 +6,7 @@ extends Sprite2D
 @export var left_hand_gun_shoot_texture: Texture2D
 
 @onready var left_hand: Sprite2D = $"."
+@onready var left_hand_collision: CollisionShape2D = $"../LeftHandCollisionShape2D"
 
 var is_shooting: bool = false
 var is_closed: bool = false
@@ -13,7 +14,7 @@ var is_closed: bool = false
 var hand_functions = preload("res://scripts/hand_controller.gd").new()
 
 func _ready() -> void:
-	hand_functions.setup(left_hand)
+	hand_functions.setup(left_hand, left_hand_collision)
 
 # LEFT HAND
 func _process(delta: float) -> void:
@@ -21,7 +22,8 @@ func _process(delta: float) -> void:
 		self,
 		delta,
 		get_viewport().get_mouse_position(),
-        "Q"
+		"Q",
+		left_hand_collision
 	)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if Input.is_action_pressed("Q"):
